@@ -1,7 +1,17 @@
+"use client";
+
 import Image from "next/image";
 import styles from "./page.module.css";
 
 export default function Home() {
+  const triggerClientDebugger = () => {
+    debugger;
+  };
+  const triggerServerDebugger = async () => {
+    const data = await fetch("/api/debug");
+    console.log(await data.json());
+  };
+
   return (
     <div className={styles.page}>
       <main className={styles.main}>
@@ -90,6 +100,10 @@ export default function Home() {
           Go to nextjs.org →
         </a>
       </footer>
+      <div>
+        <button onClick={triggerClientDebugger}>Trigger Client Debugger</button>
+        <button onClick={triggerServerDebugger}>Trigger Server Debugger</button>
+      </div>
     </div>
   );
 }
